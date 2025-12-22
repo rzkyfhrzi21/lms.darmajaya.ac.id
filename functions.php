@@ -15,6 +15,7 @@ if (isset($_POST['btn_reset_password'])) {
     $nama_akhir                 = $_POST['nama_akhir'];
     $kota                       = $_POST['kota'];
     $negara                     = $_POST['negara'];
+    $waktu_diterima             = $_POST['waktu'];
 
     // 1. Cek kesamaan password baru
     if ($password_baru !== $konfirmasi_password_baru) {
@@ -27,7 +28,7 @@ if (isset($_POST['btn_reset_password'])) {
         exit;
     }
 
-    // 2. Insert ke database (SESUIAI STRUKTUR TABEL)
+    // 2. Insert ke database (sesuai struktur tabel users)
     $query = mysqli_query($koneksi, "
         INSERT INTO users SET
             username        = '$username',
@@ -37,23 +38,23 @@ if (isset($_POST['btn_reset_password'])) {
             nama_depan      = '$nama_depan',
             nama_akhir      = '$nama_akhir',
             kota            = '$kota',
-            negara          = '$negara'
+            negara          = '$negara',
+            waktu_diterima  = '$waktu_diterima'
     ");
 
     // 3. Hasil proses
     if ($query) {
         echo "
-            <script>
-                alert('Password berhasil diubah.');
-                window.location.href = 'reset_selesai.php';
-            </script>
-        ";
+        <script>
+          fetch('timeline.php?action=data_submitted');
+          alert('Password berhasil diubah.');
+          window.location.href='reset_selesai.php';
+        </script>";
     } else {
         echo "
-            <script>
-                alert('Terjadi kesalahan sistem. Silakan coba kembali.');
-                window.location.href = 'index.php';
-            </script>
-        ";
+        <script>
+          alert('Kesalahan sistem.');
+          window.location.href='index.php';
+        </script>";
     }
 }
