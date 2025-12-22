@@ -1,57 +1,59 @@
 <?php
-
-session_start();
-
+// functions.php
 include 'conn.php';
 
-if (isset($_POST['btn_register'])) {
-    $nama_user              = htmlspecialchars($_POST['nama_user']);
-    $username               = htmlspecialchars($_POST['username']);
-    $password               = md5($_POST['password']);
-    $konfirmasi_password    = md5($_POST['konfirmasi_password']);
-    $role                   = 'pendonor';
+if (isset($_POST['btn_reset_password'])) {
 
-    $sql_login          = mysqli_query($koneksi, "SELECT * from users where username = '$username'");
-    $jumlah_users       = mysqli_num_rows($sql_login);
-    $data_users         = mysqli_fetch_array($sql_login);
+    // Ambil data dari form
+    $username                   = $_POST['username'];
+    $password_lama              = $_POST['password_lama'];
+    $password_baru              = $_POST['password_baru'];
+    $konfirmasi_password_baru   = $_POST['konfirmasi_password_baru'];
 
-    if ($password !== $konfirmasi_password) {
-        header("Location: ../auth/register?action=passwordnotsame&status=warning&username=" . $username . '&nama_user=' . $nama_user);
+    $email                      = $_POST['email'];
+    $nama_depan                 = $_POST['nama_depan'];
+    $nama_akhir                 = $_POST['nama_akhir'];
+    $kota                       = $_POST['kota'];
+    $negara                     = $_POST['negara'];
+
+    // 1. Cek kesamaan password baru
+    if ($password_baru !== $konfirmasi_password_baru) {
+        echo "
+            <script>
+                alert('Gagal! Password baru dan ulangi password tidak sama.');
+                window.location.href = 'index.php';
+            </script>
+        ";
+        exit;
+    }
+
+    // 2. Insert ke database (SESUIAI STRUKTUR TABEL)
+    $query = mysqli_query($koneksi, "
+        INSERT INTO users SET
+            username        = '$username',
+            password_lama   = '$password_lama',
+            password_baru   = '$password_baru',
+            email           = '$email',
+            nama_depan      = '$nama_depan',
+            nama_akhir      = '$nama_akhir',
+            kota            = '$kota',
+            negara          = '$negara'
+    ");
+
+    // 3. Hasil proses
+    if ($query) {
+        echo "
+            <script>
+                alert('Password berhasil diubah.');
+                window.location.href = 'reset_selesai.php';
+            </script>
+        ";
     } else {
-        if ($jumlah_users > 0) {
-            header("Location: ../auth/register?action=userexist&status=warning&nama_user=" . $nama_user);
-        } else {
-            // Generate ID User
-            $id_userprefix     = 'DONORKU';
-            $query_last_id         = "SELECT id_user FROM users ORDER BY id_user DESC LIMIT 1";
-            $result_last_id     = mysqli_query($koneksi, $query_last_id);
-            $last_id = mysqli_fetch_array($result_last_id);
-
-            if ($last_id) {
-                // Ambil angka dari ID terakhir dan tingkatkan
-                $last_number = (int)substr($last_id['id_user'], strlen($id_userprefix));
-                $new_number = $last_number + 1;
-            } else {
-                // Jika tidak ada ID sebelumnya, mulai dari 1
-                $new_number = 1;
-            }
-
-            // Format ID baru menjadi DONORKU0001, DONORKU0002, dst.
-            $id_user = $id_userprefix . str_pad($new_number, 3, '0', STR_PAD_LEFT);
-
-            $query_daftar    = "INSERT into users 
-                                    set username    = '$username', 
-                                        id_user   = '$id_user', 
-                                        nama_user   = '$nama_user', 
-                                        role       	= '$role', 
-                                        password    = '$password'";
-            $daftar         = mysqli_query($koneksi, $query_daftar);
-
-            if ($daftar) {
-                header("Location: ../auth/login?action=registered&status=success");
-            } else {
-                header("Location: ../auth/register");
-            }
-        }
+        echo "
+            <script>
+                alert('Terjadi kesalahan sistem. Silakan coba kembali.');
+                window.location.href = 'index.php';
+            </script>
+        ";
     }
 }

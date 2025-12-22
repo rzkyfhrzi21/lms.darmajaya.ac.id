@@ -1,10 +1,5 @@
 <?php
 
-// PANEL URL SERVERMIKRO
-// $panel_url  = 'https://sgdirect.servermikro.my.id:2222';
-// $username   = 'zfkwrvad';
-// $password   = 'N(1EeA3@6vkf';
-
 $host = $_SERVER['HTTP_HOST'];
 
 // Memeriksa apakah link adalah localhost
@@ -13,7 +8,7 @@ if ($host === 'localhost' || strpos($host, '127.0.0.1') !== false) {
     $server     = 'localhost';
     $username   = 'root';
     $password   = '';
-    $database   = 'app_donor';
+    $database   = 'lms_darmajaya';
 } else {
     // UNTUK PENGGUNAAN HOSTING
     $server     = 'sql210.infinityfree.com';
