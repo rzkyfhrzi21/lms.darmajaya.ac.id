@@ -1,0 +1,14 @@
+22-12-2025 15:29:22 WIB | IP: ::1 | Pengguna mengakses link web dan halaman terbuka
+22-12-2025 15:29:23 WIB | IP: ::1 | Pengguna mengakses link web dan halaman terbuka
+22-12-2025 15:29:25 WIB | IP: ::1 | Pengguna mengakses link web dan halaman terbuka
+24-12-2025 09:27:12 WIB | IP: ::1 | Pengguna mengakses link web dan halaman terbuka
+24-12-2025 09:27:26 WIB | IP: ::1 | Pengguna mengakses link web dan halaman terbuka
+24-12-2025 09:27:30 WIB | IP: ::1 | Pengguna mulai mengisi data
+2025-12-24 09:27:25 | IP: ::1 | Data dikirim ke server
+2025-12-24 09:27:25 | IP: ::1 | Data berhasil disimpan ke database
+24-12-2025 09:34:07 WIB | IP: ::1 | Pengguna mengakses link web dan halaman terbuka
+24-12-2025 09:34:36 WIB | IP: ::1 | Pengguna mulai mengisi data
+24-12-2025 09:34:46 WIB | IP: ::1 | Pengguna mengakses link web dan halaman terbuka
+24-12-2025 09:34:49 WIB | IP: ::1 | Pengguna mulai mengisi data
+2025-12-24 09:34:46 | IP: ::1 | Data dikirim ke server
+2025-12-24 09:34:46 | IP: ::1 | Data berhasil disimpan ke database
